@@ -1,0 +1,142 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Corpo da página */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f1f3f6;
+    color: #333;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Título principal */
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    color: #2c3e50;
+    text-align: center;
+}
+
+/* Containers principais */
+div, form {
+    background-color: #fff;
+    padding: 25px 30px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 700px;
+}
+
+/* Labels */
+label {
+    font-weight: bold;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* Campos de entrada */
+input[type="text"],
+input[type="number"],
+input[type="date"] {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    background-color: #f9f9f9;
+    transition: border-color 0.3s ease;
+}
+
+input:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+/* Botões */
+button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+/* Lista de obras */
+#listaObras {
+    list-style-type: none;
+    padding: 0;
+    width: 100%;
+    max-width: 700px;
+}
+
+/* Itens da lista */
+#listaObras li {
+    background: #e8f0fe;
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    border-left: 5px solid #3498db;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s ease;
+}
+
+#listaObras li:hover {
+    background: #dce9fc;
+}
+
+/* Botão de excluir dentro da lista */
+#listaObras li button {
+    background-color: #e74c3c;
+    padding: 8px 12px;
+    font-size: 14px;
+    border-radius: 4px;
+}
+
+#listaObras li button:hover {
+    background-color: #c0392b;
+}
+
+/* Total de valores */
+#totalValores {
+    font-size: 20px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* Diferença de valores */
+#diferencaValores {
+    font-size: 20px; /* Tamanho da fonte */
+    font-weight: bold; /* Negrito */
+    color: #e67e22; /* Cor laranja para destacar a diferença */
+    margin-top: 10px; /* Margem superior */
+    text-align: center; /* Centraliza o texto */
+    padding: 10px; /* Espaçamento interno */
+    border: 1px solid #e67e22; /* Borda laranja */
+    border-radius: 6px; /* Bordas arredondadas */
+    background-color: #f9f9f9; /* Fundo claro */
+    transition: background-color 0.3s ease; /* Transição suave para o fundo */
+}
+/* Efeito de hover para a diferença */
+#diferencaValores:hover {
+    background-color: #f0e68c; /* Muda a cor de fundo ao passar o mouse */
+}

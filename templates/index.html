@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <title>Backlog de Obras</title>
+    <script>
+        let totalValores = 0;
+
+        function calcularSoma() {
+            const itens = document.querySelectorAll('#listaObras li');
+            totalValores = 0;
+
+            itens.forEach((item) => {
+                const match = item.innerText.match(/R\$ ?([\d.,]+)/);
+                if (match) {
+                    const valor = parseFloat(match[1].replace('.', '').replace(',', '.')); // Trata valores como R$ 1.500,00
+                    totalValores += valor;
+                }
+            });
+
+            document.getElementById('totalValores').innerText = `Total dos Valores: R$ ${totalValores.toFixed(0)}`; // Remove os centavos
+            calcularDiferenca(); // Atualiza a diferença
+        }
+
+        function calcularDiferenca() {
+            const orcamentoInput = parseFloat(document.getElementById('orcamento').value) || 0; // Pega o orçamento ou 0 se vazio
+            const diferenca = orcamentoInput - totalValores;
+            document.getElementById('diferencaValores').innerText = `Diferença: R$ ${diferenca.toFixed(0)}`; // Remove os centavos
+        }
+
+        function salvarOrcamento() {
+            const orcamentoInput = document.getElementById('orcamento').value;
+            alert(`Orçamento Disponível: R$ ${orcamentoInput}\nTotal de Valores: R$ ${totalValores.toFixed(0)}`); // Remove os centavos
+        }
+    </script>
+</head>
+
+<body>
+    <h1>Backlog de Obras</h1>
+
+    <div>
+        <label for="orcamento">Orçamento Disponível: R$</label>
+        <input type="number" id="orcamento" placeholder="Digite o orçamento disponível"
+            oninput="calcularSoma(); calcularDiferenca();">
+        <button onclick="salvarOrcamento()">Salvar Orçamento</button>
+    </div>
+
+    <form id="addForm" onsubmit="event.preventDefault(); adicionarObra();">
+        <input type="text" name="descricao" placeholder="Descrição" required>
+        <input type="number" name="valor" placeholder="Valor" required oninput="calcularSoma()">
+        <input type="text" name="status" placeholder="Status" required>
+        <input type="date" name="prazo" required>
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <ul id="listaObras">
+        {% for item in backlog_items %}
+        {% set data_parts = item['prazo'].split('-') %}
+        {% set data_br = data_parts[2] ~ '/' ~ data_parts[1] ~ '/' ~ data_parts[0] %}
+        <li data-id="{{ item['id'] }}">
+            {{ item['descricao'] }} - R$ {{ item['valor'] }} - {{ item['status'] }} - {{ data_br }}
+            <button onclick="excluirObra(this)">Excluir</button>
+        </li>
+
+        {% endfor %}
+    </ul>
+
+    <div id="totalValores">Total dos Valores: R$ </div>
+    <div id="diferencaValores">Diferença: R$ </div> <!-- Novo elemento para mostrar a diferença -->
+
+    <script>
+
+
+        function adicionarObra() {
+            const descricao = document.querySelector('input[name="descricao"]').value;
+            const valor = document.querySelector('input[name="valor"]').value;
+            const status = document.querySelector('input[name="status"]').value;
+            const prazo = document.querySelector('input[name="prazo"]').value;
+
+            const formData = new FormData();
+            formData.append('descricao', descricao);
+            formData.append('valor', valor);
+            formData.append('status', status);
+            formData.append('prazo', prazo);
+
+            fetch('/add', {
+                method: 'POST',
+                body: formData
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        // Reformatar data para exibir no formato BR
+                        const [ano, mes, dia] = prazo.split('-');
+                        const prazoFormatado = `${dia}/${mes}/${ano}`;
+
+                        const li = document.createElement('li');
+                        li.innerHTML = `${descricao} - R$ ${valor} - ${status} - ${prazoFormatado} <button onclick="excluirObra(this)">Excluir</button>`;
+                        document.getElementById('listaObras').appendChild(li);
+                       
+                        calcularSoma();
+                    } else {
+                        alert('Erro ao adicionar item.');
+                    }
+                });
+        }
+
+        function excluirObra(button) {
+            const li = button.parentElement;
+            const id = li.getAttribute('data-id');
+
+            fetch(`/delete/${id}`, {
+                method: 'POST'
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        li.remove();
+                        calcularSoma();
+                    } else {
+                        alert('Erro ao excluir item.');
+                    }
+                });
+        }              
+    </script>
+</body>
+
+</html>
